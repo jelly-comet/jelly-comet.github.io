@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeSpaceBtw Manual – Controls, How to Use It, Troubleshooting</title>
+<meta name="description" content="The SafeSpaceBtw manual: every control and how to use it. SafeSpaceBtw is a free CLAP plugin: sidechain EQ ducker for Linux.">
+<link rel="canonical" href="https://jelly-comet.github.io/plugins/safespacebtw/manual/">
+<meta property="og:url" content="https://jelly-comet.github.io/plugins/safespacebtw/manual/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SafeSpaceBtw Manual – Controls, How to Use It, Troubleshooting">
+<meta property="og:site_name" content="JellyComet">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="The SafeSpaceBtw manual: every control and how to use it. SafeSpaceBtw is a free CLAP plugin: sidechain EQ ducker for Linux.">
+<meta property="og:image" content="https://jelly-comet.github.io/plugins/safespacebtw/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="SafeSpaceBtw, sidechain EQ ducker for Linux, beside its window">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#060a11">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<link rel="preload" href="../../../assets/fonts/ubuntu-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/ubuntu-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=4806aa6aa7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "JellyComet",
+          "item": "https://jelly-comet.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SafeSpaceBtw",
+          "item": "https://jelly-comet.github.io/plugins/safespacebtw/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Manual"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "SafeSpaceBtw manual",
+      "description": "The SafeSpaceBtw manual: every control and how to use it. SafeSpaceBtw is a free CLAP plugin: sidechain EQ ducker for Linux.",
+      "url": "https://jelly-comet.github.io/plugins/safespacebtw/manual/",
+      "image": "https://jelly-comet.github.io/plugins/safespacebtw/share.png",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "mainEntityOfPage": "https://jelly-comet.github.io/plugins/safespacebtw/manual/",
+      "author": {
+        "@id": "https://jelly-comet.github.io/#organization"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://jelly-comet.github.io/plugins/safespacebtw/#software",
+        "name": "SafeSpaceBtw",
+        "url": "https://jelly-comet.github.io/plugins/safespacebtw/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://jelly-comet.github.io/#organization",
+        "name": "JellyComet",
+        "url": "https://jelly-comet.github.io/",
+        "logo": "https://jelly-comet.github.io/assets/logo-mark.svg",
+        "sameAs": [
+          "https://github.com/jelly-comet"
+        ]
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars far"></div><div class="stars mid"></div><div class="stars near"></div></div>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16M4 20v-4h4"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M8 6v7M12 6v7M16 6v7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../../"><img src="../../../assets/logo-mark.svg" alt="" width="64" height="64"><span>Jelly<span class="comet">Comet</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../#plugins">Plugins</a>
+      <a href="../../../#install">Install</a>
+      <a href="../../../#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="https://github.com/jelly-comet" aria-label="JellyComet on GitHub"><svg><use href="#i-github"/></svg></a>
+      <a class="btn btn-sm btn-ghost" href="../../../#plugins">All plugins</a>
+    </div>
+  </div>
+</header>
+<main>
+
+
+<div class="plugin-page" style="--accent:#c6f36d">
+<nav class="breadcrumb wrap" aria-label="Breadcrumb"><a href="../../../">Home</a><span class="sep">/</span><a href="../">SafeSpaceBtw</a><span class="sep">/</span><span class="here">Manual</span></nav>
+<article class="prose manual wrap">
+  <h1 id="safespacebtw-manual">SafeSpaceBtw manual</h1>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://github.com/jelly-comet/SafeSpaceBtw-release/releases/download/v1.0.0/SafeSpaceBtw-1.0.0-linux-x86_64.tar.gz">Download SafeSpaceBtw v1.0.0 <span class="note">5.3 MB</span></a>
+    <a class="btn btn-ghost" href="../SafeSpaceBtw-manual.pdf" download>This manual as PDF</a>
+  </div>
+  
+<p><strong>A sidechain ducker that makes room for a vocal in a pad, a guitar or a bass, only at the frequencies the vocal is
+using and only while it sounds, with no latency.</strong></p>
+<p>Version 1.0.0. To install it, see the <a href="../#install">install steps</a>.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="#the-controls">The controls</a></li>
+<li><a href="#how-to-use-it">How to use it</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="getting-started">Getting started</h2>
+<p>Put SafeSpaceBtw on the track that should make room: a pad, a guitar bus, a synth or a bass. Then, in your host's
+routing for the plugin, send the vocal's track to SafeSpaceBtw's Sidechain input. Play both. The top right of the
+display reads <code>no sidechain</code> while nothing comes in, and <code>0 latency</code> once something does.</p>
+<p>At Init it already works over the whole range: wherever the vocal is loud, the track is cut by up to 12 dB, and the
+strip at the top shows that cut hanging from 0 dB. Drag AMOUNT's dashed line down for more. Then switch DELTA on, the Δ
+at the display's top left, to hear only what is taken out: it should sound like a thin shadow of the vocal, cut out of
+the track. Switch DELTA off again.</p>
+<p><picture><source type="image/webp" srcset="../images/screenshot-init.webp"><img alt="Init with a sung phrase on the sidechain: AMOUNT 50 % at 12.0 dB, the range open from 20 Hz to 20 kHz; the cut reaches AMOUNT's line from about 100 to 250 Hz, where the vocal is loudest" src="../images/screenshot-init.png" width="840" height="680"></picture></p>
+<h2 id="the-controls">The controls</h2>
+<p>From the top left of the window.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Range</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zoom</strong></td>
+<td>100 to 200 %, steps of 25</td>
+<td>100 %</td>
+<td>The window's scale, everything at once, kept with the project. A new instance opens at the zoom last chosen in any JellyComet window.</td>
+</tr>
+<tr>
+<td><strong>Power switch</strong> (top right)</td>
+<td>on, off</td>
+<td>on</td>
+<td>Off glides every band back to 0 dB over 20 ms; 27 ms after the switch the output is the input to the bit.</td>
+</tr>
+<tr>
+<td><strong>DELTA</strong> (the Δ)</td>
+<td>on, off</td>
+<td>off</td>
+<td>Plays only what is taken out. Automatable, so a bounce with it on is the delta, as heard.</td>
+</tr>
+<tr>
+<td><strong>FREEZE</strong></td>
+<td>on, off</td>
+<td>off</td>
+<td>Holds every band's cut as it is, through a power-off and a host's reset too, so a bounce holds what you heard. Let go, the cut follows the sidechain again.</td>
+</tr>
+<tr>
+<td><strong>MID</strong></td>
+<td>on, off</td>
+<td>off</td>
+<td>Only the track's middle, (L + R) / 2, is cut; its side passes, so a wide track keeps its width. Switching glides over 20 ms.</td>
+</tr>
+<tr>
+<td><strong>Status</strong> (top right of the display)</td>
+<td>a readout</td>
+<td></td>
+<td><code>0 latency</code>, or <code>no sidechain</code> once the sidechain has stayed under −80 dBFS for 2 s.</td>
+</tr>
+<tr>
+<td><strong>AMOUNT</strong> (the dashed line in the top strip)</td>
+<td>0 to 100 %</td>
+<td>50 %</td>
+<td>The deepest cut, as a share of 24 dB: 50 % is 12 dB. Its chip reads <code>AMOUNT 50 % · 12.0 dB</code>. At 0 the track passes untouched.</td>
+</tr>
+<tr>
+<td><strong>TILT</strong> (the grip at the left end of AMOUNT's line)</td>
+<td>−3.0 to +3.0 dB/oct</td>
+<td>0.0</td>
+<td>The cut that many dB shallower for each octave under 20 kHz, so above 0 the lows are spared and under 0 cut deeper. AMOUNT then sets the cut at 20 kHz. The cut stays between none and twice AMOUNT's, 24 dB at most, so AMOUNT 0 cuts nothing at any TILT.</td>
+</tr>
+<tr>
+<td><strong>REACH</strong> (the dashed line across the sidechain, its grip right of the plot)</td>
+<td>12 to 30 dB</td>
+<td>24 dB</td>
+<td>How far under the loudest band a band still ducks. Up, quieter bands duck too and the cut grows wider; down, only the loudest bands duck.</td>
+</tr>
+<tr>
+<td><strong>LOW CUT</strong> (the left handle)</td>
+<td>20 Hz to 20.0 kHz</td>
+<td>20 Hz</td>
+<td>Under it a band is cut less, fading out over a third of an octave. At 20 Hz the range is open at the bottom. LOW CUT and HIGH CUT stay at least 1.25 times apart.</td>
+</tr>
+<tr>
+<td><strong>HIGH CUT</strong> (the right handle)</td>
+<td>20 Hz to 20.0 kHz</td>
+<td>20.0 kHz</td>
+<td>Over it the same. At 20 kHz the range is open at the top.</td>
+</tr>
+<tr>
+<td><strong>SMOOTH</strong></td>
+<td>0 to 100 %</td>
+<td>20 %</td>
+<td>How far each band listens across the sidechain: at 0 only to its own band, at 20 % the bands either side count a fifth, at 100 % every band in the range hears the same level and the range ducks as one.</td>
+</tr>
+<tr>
+<td><strong>ATTACK</strong></td>
+<td>1 to 200 ms</td>
+<td>10 ms</td>
+<td>How fast a cut deepens.</td>
+</tr>
+<tr>
+<td><strong>RELEASE</strong></td>
+<td>10 to 1000 ms</td>
+<td>150 ms</td>
+<td>How fast a cut lets go.</td>
+</tr>
+</tbody>
+</table>
+<p>There are no presets: every setting is one gesture on the display.</p>
+<p><strong>With the mouse:</strong> drag AMOUNT's dashed line up or down, anywhere along it or by its round grip at the right. Drag
+TILT's grip at the line's left end up or down: the line tilts through it. Drag REACH's line or its grip up or down.
+Drag LOW CUT's or HIGH CUT's grip along the axis. A double-click on any of them resets it. SMOOTH, ATTACK and RELEASE
+are knobs along the display's bottom: drag one, hold Shift for fine steps, turn the scroll wheel over it, double-click
+to reset it and right-click to type a value (<code>75 %</code>, <code>2,5 ms</code>). Every control shows a one-line tooltip, every parameter
+can be automated, and every drag reaches the host as one gesture.</p>
+<p><strong>The display:</strong> the strip at the top shows the cut the bands apply now, hanging from 0 dB on a 24 dB scale, with the
+four frames before it fading behind it. It is worked out from what the plugin really applies, so the cut you see is
+the cut you hear. Under it the track going in is an area and coming out a line, the room made between them lit, and
+the sidechain hangs from the top: a band as loud as the loudest reaches half way down. Outside LOW CUT and HIGH CUT
+the track and the sidechain are drawn dim.</p>
+<h2 id="how-to-use-it">How to use it</h2>
+<h3 id="making-room-for-a-vocal">Making room for a vocal</h3>
+<p>Start at Init with the vocal on the sidechain and turn AMOUNT up until the vocal sits in front of the track. Then
+move the handles in to where the voice's words are, about 500 Hz to 5 kHz, so the body of the track below and its air
+above stay where they were. AMOUNT 50 to 60 % is a good start: a cut of 12 to 14.4 dB at its deepest.</p>
+<p>A band is a third of an octave, 30 of them from 20 Hz to 16 kHz at 44.1 and 48 kHz, and a 31st at 20 kHz from
+88.2 kHz. With a 1 kHz tone on the sidechain at
+AMOUNT 50 % and SMOOTH 0, the track is cut 12 dB at 1 kHz, 10 dB in the bands either side, and is left within 0.14 dB
+under 500 Hz and over 2.5 kHz.</p>
+<p><picture><source type="image/webp" srcset="../images/screenshot.webp"><img alt="The voice's band, 500 Hz to 5 kHz at AMOUNT 60 %: the cut reaches AMOUNT's line between the handles and fades out towards 5 kHz" src="../images/screenshot.png" width="1260" height="1020" loading="lazy"></picture></p>
+<h3 id="a-plain-duck">A plain duck</h3>
+<p>Turn SMOOTH up to 100 % and every band in the range hears the same level, so the range ducks as one: an ordinary
+sidechain duck, but only between LOW CUT and HIGH CUT. Lower SMOOTH shapes the cut more like the sidechain, and at 0
+each band ducks for its own band only.</p>
+<p><picture><source type="image/webp" srcset="../images/screenshot-duck.webp"><img alt="AMOUNT 40 % and SMOOTH 100 %: the whole range ducks as one, 9.6 dB, the cut fading out at the top above 16 kHz" src="../images/screenshot-duck.png" width="840" height="680" loading="lazy"></picture></p>
+<h3 id="kick-space">Kick space</h3>
+<p>Put SafeSpaceBtw on the bass and the kick on its sidechain. Set the band to 30 to 150 Hz, SMOOTH 100 %, ATTACK 1 ms
+and RELEASE about 80 ms: the bass gets out of the way for each kick and comes back between them. The dip at 55 Hz is
+within 3 dB of its deepest 1.3 ms after the kick starts, and before the first kick the bass is untouched.</p>
+<h3 id="shaping-the-cut-tilt-reach-and-mid">Shaping the cut: TILT, REACH and MID</h3>
+<ul>
+<li><strong>TILT</strong> tips AMOUNT's line. Up, the cut is shallower for each octave under 20 kHz, so the track keeps its body while
+  its presence still steps back: at +1 dB an octave and AMOUNT 50 %, the cut is 12 dB at the top, 7.7 dB at 1 kHz and
+  4.7 dB at 126 Hz. Down, the lows duck deeper.</li>
+<li><strong>REACH</strong> sets how far under the loudest band of the sidechain a band still ducks. With a 1 kHz tone on the sidechain
+  at SMOOTH 0, the bands beside it take none of the cut at REACH 12 dB, 0.83 of it at 24 and all of it at 30. Raise it
+  for a wider, fuller cut that follows the quieter parts of the voice too; lower it for only the loudest.</li>
+<li><strong>MID</strong> cuts only the middle of the track and lets its side pass, so a wide pad or a stereo guitar keeps its width
+  around a centred vocal.</li>
+</ul>
+<p><picture><source type="image/webp" srcset="../images/screenshot-shaped.webp"><img alt="The voice's band with MID on, TILT +1.5 dB an octave and REACH 30 dB: AMOUNT's line slopes from 0 dB at 20 Hz to 14.4 dB at 20 kHz, the cut following it between the handles, and REACH's line sits higher across the sidechain" src="../images/screenshot-shaped.png" width="840" height="680" loading="lazy"></picture></p>
+<h3 id="hearing-what-it-does">Hearing what it does</h3>
+<ul>
+<li><strong>DELTA</strong> plays only what is taken out. With nothing cut it plays silence.</li>
+<li><strong>Hear a band:</strong> hold the middle button, or Alt and the left, on the display to hear only the third of an octave
+  under the pointer, lit with its frequency in a chip; move to sweep it, let go for the whole track again. With DELTA
+  on you hear what is cut there. It fades in and out over 20 ms and is no parameter, so a bounce never hears it.</li>
+<li><strong>FREEZE</strong> holds the cut as it is, to listen to the shape it made, or to keep it while the sidechain changes.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>No latency,</strong> at every sample rate: nothing to compensate, and nothing ducks before the sidechain does. The bells
+  move every sample, so a cut starts as the sidechain does. The low bands take longer to hear a sound: a band comes
+  within 10 dB of a tone on the sidechain 2 ms after it starts at 1 kHz, 6.7 ms at 100 Hz and 12.7 ms at 50 Hz.</li>
+<li><strong>Nothing cut is the input to the bit:</strong> with a silent sidechain or AMOUNT at 0 the track passes untouched, and so
+  does it 27 ms after the power switch goes off.</li>
+<li><strong>It reads only the sidechain,</strong> never the track's own level, so it is not a compressor: a loud track and a quiet one
+  duck alike.</li>
+<li><strong>Stereo or mono, linked:</strong> both of the track's channels take the same cut, so a centred track stays centred. Each
+  band listens to the louder of the sidechain's two channels.</li>
+<li><strong>Click-free changes:</strong> each band's cut glides in a line between updates every 32 samples, DELTA, MID and the power
+  switch glide over 20 ms, and the switches and moves measured on a held pad leave clicks quieter than −50 dB.</li>
+<li><strong>Very high frequencies at 44.1 and 48 kHz:</strong> the top band runs only from 88.2 kHz, so there the cut fades out above
+  16 kHz.</li>
+<li><strong>A deep cut over many bands is not quite flat:</strong> a cut of 24 dB over the whole range holds 24 dB at each band's
+  centre and 18.7 to 21 dB between them. At 12 dB it holds within half a dB.</li>
+<li><strong>Light:</strong> 0.46 % of a CPU core at the defaults, stereo at 48 kHz, 0.57 % with the window open, 0.95 % at 96 kHz, and
+  0.10 % on digital silence.</li>
+<li><strong>A bigger window:</strong> drag its corner, or its edge in a host that offers one; only the display grows, down to
+  760 x 600. The size is kept with the project.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>The plugin doesn't show up:</strong> check that the bundle is in <code>~/.clap</code> or <code>/usr/lib/clap</code>, then rescan plugins in your
+  DAW. It needs a CPU with AVX2.</li>
+<li><strong>The editor window stays black or doesn't open:</strong> check that a Vulkan driver is installed. The <code>vulkaninfo</code> tool
+  from <code>vulkan-tools</code> should list your GPU.</li>
+<li><strong>The display says <code>no sidechain</code>:</strong> send the track that should come forward to the plugin's Sidechain input, in
+  your host's routing for the plugin. A sidechain quieter than −80 dBFS for 2 s counts as none.</li>
+<li><strong>Nothing ducks:</strong> AMOUNT is at 0, or the sidechain sounds outside LOW CUT and HIGH CUT, or FREEZE is on in an
+  instance that hasn't heard a sidechain yet.</li>
+<li><strong>The cut stands still:</strong> FREEZE is on.</li>
+<li><strong>The output is thin and sounds like the vocal:</strong> DELTA is on. It plays only what is taken out.</li>
+<li><strong>The whole track pumps instead of making room:</strong> SMOOTH is high. At 100 % every band hears the range as one; turn it
+  down for a cut shaped like the vocal.</li>
+<li><strong>The vocal still sits in the track between its harmonics:</strong> a band is a third of an octave, so the cut is as wide.
+  Narrow the band with LOW CUT and HIGH CUT to where the voice is.</li>
+<li><strong>The bass ducks more widely than the note on the sidechain:</strong> under 200 Hz the sidechain's bands are an octave
+  wide, so a low note dips about two octaves of the track.</li>
+<li><strong>The lows duck too much, or too little:</strong> drag TILT's grip up to spare them, or down to cut them deeper.</li>
+</ul>
+</article>
+
+<section class="more-plugins manual-others wrap">
+  <p class="eyebrow">More from JellyComet</p>
+  <h2 class="h2">More strange little tools</h2>
+
+
+  <ul class="more-grid">
+    
+    <li><a class="more-card" href="../../smoothbrainbtw/" style="--accent:#e59bff"><picture><source type="image/webp" srcset="../../smoothbrainbtw/images/screenshot-480.webp"><img src="../../smoothbrainbtw/images/screenshot.png" alt="" width="1260" height="1020" loading="lazy"></picture><span class="more-text"><span class="other-name">SmoothBrainBtw</span> <span class="other-tagline">Resonance suppressor for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../tubeeqbtw/" style="--accent:#ff9a5c"><picture><source type="image/webp" srcset="../../tubeeqbtw/images/screenshot-480.webp"><img src="../../tubeeqbtw/images/screenshot.png" alt="" width="1896" height="1014" loading="lazy"></picture><span class="more-text"><span class="other-name">TubeEqBtw</span> <span class="other-tagline">Passive tube EQ for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../trueclipbtw/" style="--accent:#ff6b6b"><picture><source type="image/webp" srcset="../../trueclipbtw/images/screenshot-480.webp"><img src="../../trueclipbtw/images/screenshot.png" alt="" width="1350" height="660" loading="lazy"></picture><span class="more-text"><span class="other-name">TrueClipBtw</span> <span class="other-tagline">True-peak mastering clipper for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../jellyairbtw/" style="--accent:#dff1ff"><picture><source type="image/webp" srcset="../../jellyairbtw/images/screenshot-480.webp"><img src="../../jellyairbtw/images/screenshot.png" alt="" width="1260" height="924" loading="lazy"></picture><span class="more-text"><span class="other-name">JellyAirBtw</span> <span class="other-tagline">Air enhancer for vocals and mixes for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../jellyreverbbtw/" style="--accent:#8fb8ff"><picture><source type="image/webp" srcset="../../jellyreverbbtw/images/screenshot-480.webp"><img src="../../jellyreverbbtw/images/screenshot.png" alt="" width="1260" height="924" loading="lazy"></picture><span class="more-text"><span class="other-name">JellyReverbBtw</span> <span class="other-tagline">Reverb on a jellyfish pad for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../optocompbtw/" style="--accent:#7cf2b0"><picture><source type="image/webp" srcset="../../optocompbtw/images/screenshot-480.webp"><img src="../../optocompbtw/images/screenshot.png" alt="" width="1350" height="660" loading="lazy"></picture><span class="more-text"><span class="other-name">OptoCompBtw</span> <span class="other-tagline">Optical compressor for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../jellysubbtw/" style="--accent:#ff7eb6"><picture><source type="image/webp" srcset="../../jellysubbtw/images/screenshot-480.webp"><img src="../../jellysubbtw/images/screenshot.png" alt="" width="1896" height="996" loading="lazy"></picture><span class="more-text"><span class="other-name">JellySubBtw</span> <span class="other-tagline">808 bass with dirt for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../jellypitchbtw/" style="--accent:#6fd8ff"><picture><source type="image/webp" srcset="../../jellypitchbtw/images/screenshot-480.webp"><img src="../../jellypitchbtw/images/screenshot.png" alt="" width="1260" height="720" loading="lazy"></picture><span class="more-text"><span class="other-name">JellyPitchBtw</span> <span class="other-tagline">Vocal pitch correction for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../orbitloopbtw/" style="--accent:#b49bff"><picture><source type="image/webp" srcset="../../orbitloopbtw/images/screenshot-480.webp"><img src="../../orbitloopbtw/images/screenshot.png" alt="" width="1260" height="846" loading="lazy"></picture><span class="more-text"><span class="other-name">OrbitLoopBtw</span> <span class="other-tagline">Half-speed, reverse, stutter and tape-stop loop effects for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+    <li><a class="more-card" href="../../easymodebtw/" style="--accent:#ffc46b"><picture><source type="image/webp" srcset="../../easymodebtw/images/screenshot-480.webp"><img src="../../easymodebtw/images/screenshot.png" alt="" width="1260" height="846" loading="lazy"></picture><span class="more-text"><span class="other-name">EasyModeBtw</span> <span class="other-tagline">MIDI scales, chords and arpeggios for Linux</span><span class="arrow">See the plugin <svg><use href="#i-arrow"/></svg></span></span></a></li>
+    
+  </ul></section>
+
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../"><img src="../../../assets/logo-mark.svg" alt="" width="64" height="64"><span>Jelly<span class="comet">Comet</span></span></a>
+        <p>Small, free audio plugins for Linux. Hand-made by tentacles, free for humans.</p>
+        <p class="footer-note">MIT licensed · No cookies, no trackers.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+<script src="../../../assets/site.js?v=96ba3652f0" defer></script>
+<script src="../../../assets/lightbox.js?v=dbf0dab692" defer></script>
+</body>
+</html>
